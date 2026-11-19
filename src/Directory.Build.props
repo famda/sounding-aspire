@@ -1,0 +1,12 @@
+<Project>
+  <!-- The file-based apphost.cs samples keep the SDK defaults, so the editor and the Aspire CLI evaluate them the same
+       way. -->
+  <PropertyGroup Condition="'$(FileBasedProgram)' != 'true'">
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+</Project>

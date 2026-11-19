@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Sounding.Aspire.Hosting/Sounding.Aspire.Hosting.csproj" />
+  <Project Path="Sounding.Aspire.Hosting.Tests/Sounding.Aspire.Hosting.Tests.csproj" />
+</Solution>

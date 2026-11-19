@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework />
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <Description>An Aspire integration for Sounding: runs the Sounding dashboard and adds the Sounding agent to container resources, so their CPU, memory, disk, network and GPU use shows in one dashboard.</Description>
+    <PackageTags>aspire hosting sounding monitoring observability containers</PackageTags>
+    <Authors>famda</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/famda/sounding-aspire</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/famda/sounding-aspire</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Image inspection uses Aspire's container runtime API, which Aspire marks experimental. -->
+    <NoWarn>$(NoWarn);ASPIRECONTAINERRUNTIME001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting" />
+    <PackageReference Include="Aspire.Hosting.Docker" />
+    <PackageReference Include="Aspire.Hosting.Kubernetes" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sounding.Aspire.Hosting.Tests" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

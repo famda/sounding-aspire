@@ -1,0 +1,70 @@
+name: Publish
+
+# Publishing a GitHub release tagged vX.Y.Z (or vX.Y.Z-rc.1, vX.Y.Z-preview.1) tests, packs and pushes
+# Sounding.Aspire.Hosting X.Y.Z to nuget.org. Publishes on release tags.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+    steps:
+      - id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != release ]; then
+            echo "version=0.0.0-dev.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+          elif [[ "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?)$ ]]; then
+            echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Release tag '$TAG' must look like v1.2.3 or v1.2.3-rc.1"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      # The package targets .NET 10 and 11; the tests run on .NET 10.
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      # The RequiresDocker test starts real containers
+      - run: dotnet test src/Sounding.Aspire.Hosting.slnx -c Release --filter "Category!=RequiresDocker"
+      - env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: >
+          dotnet pack src/Sounding.Aspire.Hosting/Sounding.Aspire.Hosting.csproj -c Release -o artifacts
+          -p:Version="$VERSION" -p:ContinuousIntegrationBuild=true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/*
+          if-no-files-found: error
+      - id: login
+        if: github.event_name == 'release'
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      # The symbol package (.snupkg) next to each .nupkg is pushed with it.
+      - if: github.event_name == 'release'
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: >
+          dotnet nuget push "artifacts/*.nupkg" --api-key "$NUGET_API_KEY"
+          --source https://api.nuget.org/v3/index.json --skip-duplicate

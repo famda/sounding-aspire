@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="444" height="64" viewBox="0 0 444 64" fill="none" role="img" aria-label="Sounding loves Aspire">
+  <style>
+    text { font: 600 30px "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #1f2328; }
+  </style>
+
+  <!-- Sounding's logo (assets/logo.svg in Sounding's repository) -->
+  <svg x="1" y="4.6" width="56" height="56" viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="g-top" x1="14" y1="13" x2="50" y2="33.8" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#64748b" stop-opacity=".42"/>
+        <stop offset="1" stop-color="#475569" stop-opacity=".36"/>
+      </linearGradient>
+      <linearGradient id="g-left" x1="14" y1="23.4" x2="32" y2="51" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#475569" stop-opacity=".38"/>
+        <stop offset="1" stop-color="#334155" stop-opacity=".48"/>
+      </linearGradient>
+      <linearGradient id="g-right" x1="32" y1="23.4" x2="50" y2="51" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#334155" stop-opacity=".44"/>
+        <stop offset="1" stop-color="#1e293b" stop-opacity=".56"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="32" cy="33" r="12" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#2dd4bf" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="w1l" x1="9" y1="34" x2="32" y2="53" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#38bdf8"/>
+        <stop offset="1" stop-color="#2dd4bf"/>
+      </linearGradient>
+      <linearGradient id="w1r" x1="32" y1="53" x2="55" y2="34" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#14b8a6"/>
+        <stop offset="1" stop-color="#0284c7"/>
+      </linearGradient>
+      <linearGradient id="w2l" x1="15" y1="45" x2="32" y2="61" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#2dd4bf"/>
+        <stop offset="1" stop-color="#5eead4"/>
+      </linearGradient>
+      <linearGradient id="w2r" x1="32" y1="61" x2="49" y2="45" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#0d9488"/>
+        <stop offset="1" stop-color="#0369a1"/>
+      </linearGradient>
+      <clipPath id="ext-shaft">
+        <path d="M28 0H36V22.39L32 24.702 28 22.39Z"/>
+      </clipPath>
+    </defs>
+    <path d="M14 23.4 32 13V30.2L14 40.6Z" fill="#475569" fill-opacity=".16"/>
+    <path d="M50 23.4 32 13V30.2L50 40.6Z" fill="#1e293b" fill-opacity=".22"/>
+    <path d="M14 40.6 32 30.2 50 40.6 32 51Z" fill="#0f172a" fill-opacity=".28"/>
+    <path d="M31.7 13.519 32 13.346V30.2L14.3 40.427V40.081L31.7 30.027ZM32 30.2 32.3 30.027 49.7 40.081V40.427Z" fill="#cbd5e1" fill-opacity=".35"/>
+    <path d="M32 13.346 32.3 13.519V30.027L32 30.2ZM14.3 40.427 32 30.2 49.7 40.427 49.4 40.6 32 30.546 14.6 40.6Z" fill="#64748b" fill-opacity=".32"/>
+    <path d="M32 21.78 34.8 23.4 32 25.02 29.2 23.4Z" fill="#090d16" fill-opacity=".7"/>
+    <circle cx="32" cy="33" r="12" fill="url(#glow)"/>
+    <path d="M27.4 29.4 32 26.74V27.42L31 28Z" fill="#99f6e4"/>
+    <path d="M36.6 29.4 32 26.74V27.42L33 28Z" fill="#5eead4"/>
+    <path d="M27.4 29.4 31 28 32 28.58V32.06Z" fill="#5eead4"/>
+    <path d="M36.6 29.4 33 28 32 28.58V32.06Z" fill="#2dd4bf"/>
+    <path d="M27.4 29.4 32 32.06V39.4Z" fill="#14b8a6"/>
+    <path d="M36.6 29.4 32 32.06V39.4Z" fill="#0d9488"/>
+    <path d="M27.4 29.4 27.9 29.21 31.75 31.435V28.435L32 28.58 32.25 28.435V31.435L36.1 29.21 36.6 29.4 32 32.06Z" fill="#ccfbf1" fill-opacity=".45"/>
+    <path d="M31 24.12 32 24.702V28.58L31 28Z" fill="#5eead4"/>
+    <path d="M33 24.12 32 24.702V28.58L33 28Z" fill="#14b8a6"/>
+    <path d="M32 13 50 23.4 32 33.8 14 23.4Z M32 21.78 34.8 23.4 32 25.02 29.2 23.4Z" fill="url(#g-top)" fill-rule="evenodd"/>
+    <path d="M14 23.4 32 33.8V51L14 40.6Z" fill="url(#g-left)"/>
+    <path d="M50 23.4 32 33.8V51L50 40.6Z" fill="url(#g-right)"/>
+    <path d="M32 21.78 34.8 23.4 32 25.02 29.2 23.4Z" stroke="#cbd5e1" stroke-opacity=".46" stroke-width=".55" stroke-linejoin="round"/>
+    <path d="M32 13 50 23.4V40.6L32 51 14 40.6V23.4Z" stroke="#cbd5e1" stroke-opacity=".52" stroke-width=".6" stroke-linejoin="round"/>
+    <path d="M14.3 23.573 14.6 23.4 32 33.454 49.4 23.4 49.7 23.573V23.919L32.3 33.973V48H31.7V33.973L14.3 23.919Z" fill="#cbd5e1" fill-opacity=".4"/>
+    <g clip-path="url(#ext-shaft)">
+      <path d="M31 3.5 32 4.08V25.5L31 24.92Z" fill="#99f6e4"/>
+      <path d="M33 3.5 32 4.08V25.5L33 24.92Z" fill="#14b8a6"/>
+      <path d="M32 2.92 33 3.5 32 4.08 31 3.5Z" fill="#5eead4"/>
+    </g>
+    <path d="M9.5 35 32 48V53.5L9.5 40.5Z" fill="url(#w1l)"/>
+    <path d="M54.5 35 32 48V53.5L54.5 40.5Z" fill="url(#w1r)"/>
+    <path d="M15.5 45.5 32 55V59.8L15.5 50.3Z" fill="url(#w2l)" opacity=".9"/>
+    <path d="M48.5 45.5 32 55V59.8L48.5 50.3Z" fill="url(#w2r)" opacity=".9"/>
+  </svg>
+
+  <text x="60.7" y="43" textLength="128" lengthAdjust="spacingAndGlyphs">Sounding</text>
+
+  <!-- Heart -->
+  <svg x="206" y="15.8" width="32" height="32" viewBox="0 0 24 24">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#F25C2A"/>
+  </svg>
+
+  <!-- Aspire's logo (aspire.dev) -->
+  <svg x="255.3" y="14.4" width="36" height="36" viewBox="0 0 32 32">
+    <path d="M3.5 30C1.57 30 0 28.43 0 26.5C0 25.871 0.166 25.259 0.48 24.729L8.818 10.287L8.852 10.236L12.968 3.099C13.593 2.019 14.754 1.349 16 1.349C17.246 1.349 18.407 2.019 19.031 3.098L31.531 24.749C31.833 25.258 31.999 25.87 31.999 26.499C31.999 28.429 30.429 29.999 28.499 29.999L3.5 30Z" fill="#512BD4"/>
+    <path d="M25.33 18H16.99L16 16.28L13.13 11.31C13 11.09 12.82 10.9 12.58 10.77C11.87 10.35 10.95 10.6 10.53 11.32L14.7 4.10001C14.96 3.65001 15.44 3.35001 16 3.35001C16.56 3.35001 17.04 3.65001 17.3 4.10001L21.45 11.29L21.46 11.31L21.48 11.34L25.33 18Z" fill="#7455DD"/>
+    <path d="M30 26.5C30 27.33 29.33 28 28.5 28H20.17C21 28 21.67 27.33 21.67 26.5C21.67 26.23 21.59 25.97 21.47 25.75L17.3 18.53L16.99 18H25.33L29.8 25.75C29.93 25.97 30 26.23 30 26.5Z" fill="#9780E5"/>
+    <path d="M21.67 26.5C21.67 27.33 21 28 20.17 28H11.83C12.66 28 13.33 27.33 13.33 26.5C13.33 26.23 13.26 25.97 13.13 25.75C13.13 25.74 13.12 25.73 13.11 25.72L11.79 23.57L8.82004 18.72C8.55004 18.28 8.07004 18 7.54004 18H16.99L17.3 18.53L17.427 18.75L21.47 25.75C21.59 25.97 21.67 26.23 21.67 26.5Z" fill="#B9AAEE"/>
+    <path d="M13.33 26.5C13.33 27.33 12.66 28 11.83 28H3.5C2.67 28 2 27.33 2 26.5C2 26.23 2.07 25.97 2.2 25.75L6.24 18.75C6.51 18.29 7.01 18 7.54 18C8.07 18 8.55 18.28 8.82 18.72L11.79 23.57L13.11 25.72C13.12 25.73 13.13 25.74 13.13 25.75C13.26 25.97 13.33 26.23 13.33 26.5Z" fill="#DCD5F6"/>
+    <path d="M16.99 18H7.53999C7.00999 18 6.50999 18.29 6.23999 18.75L6.66999 18L10.49 11.39L10.53 11.33V11.32C10.95 10.6 11.87 10.35 12.58 10.77C12.82 10.9 13 11.09 13.13 11.31L16 16.28L16.99 18Z" fill="#9780E5"/>
+  </svg>
+
+  <text x="303.3" y="43" textLength="92" lengthAdjust="spacingAndGlyphs">Aspire</text>
+</svg>
