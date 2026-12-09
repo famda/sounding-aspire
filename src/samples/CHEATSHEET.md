@@ -49,7 +49,6 @@ Ports 8080, 8088 and 5432 must be free.
 
 ```powershell
 cd src\samples\compose
-docker pull famda/sounding:agent-latest   # the images copy the agent from this tag
 aspire deploy --apphost apphost.cs
 ```
 
@@ -84,7 +83,7 @@ docker exec sounding-samples-ollama-1 ollama ps
 ```
 
 The first time the shop's assistant answers, Ollama downloads `qwen3.5:9b`, about 7 GB. Right after a deploy, the
-agents may log that they can't reach the database until it accepts connections.
+agents may log that they can't reach the dashboard until it has started.
 
 ### Tear down
 

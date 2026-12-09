@@ -64,12 +64,11 @@ var db = builder.AddPostgres("db", builder.AddParameter("sounding-db-user", "sou
 var database = builder.AddConnectionString("sounding",
     ReferenceExpression.Create($"{db.AddDatabase("sounding-db", "sounding").Resource.ConnectionStringExpression};Keepalive=10"));
 
-builder.AddSoundingDashboard("dashboard", database, port: 8080)
-    .WithImageTag("dashboard-latest")
-    .WithExternalHttpEndpoints()
+// Only its pages are published; the agents reach its OTLP port inside the Compose network.
+var dashboard = builder.AddSoundingDashboard("dashboard", database, port: 8080)
+    .WithEndpoint("http", endpoint => endpoint.IsExternal = true)
     .PublishAsDockerComposeService((_, service) =>
     {
-        service.PullPolicy = "always";
         service.Restart = "unless-stopped";
         service.DependsOn["db"] = new ServiceDependency { Condition = "service_healthy" };
     });
@@ -165,7 +164,7 @@ IResourceBuilder<ContainerResource> Api(string name, string role) =>
 
 // The demo's x-sample settings: the agent, the host's /proc (WithSounding) and disk, limits and restarts.
 IResourceBuilder<ContainerResource> Sample(IResourceBuilder<ContainerResource> sample, string cpus = "1", string memory = "512M") =>
-    sample.WithSounding(database, "famda/sounding:agent-latest")
+    sample.WithSounding(dashboard)
         .PublishAsDockerComposeService((_, service) =>
         {
             service.Restart = "unless-stopped";

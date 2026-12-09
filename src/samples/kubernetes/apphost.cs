@@ -13,7 +13,9 @@ using YamlDotNet.Serialization;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-const string AgentImage = "agent-latest";
+const string AgentImage = "agent-2.0.0";
+// The dashboard's OTLP port, from the other namespaces.
+const string DashboardOtlp = "http://dashboard.sounding:4318";
 
 // `aspire deploy -- --gpu true` deploys the node agent of gpu/node-agent.yaml, which reads Docker Desktop's NVIDIA GPU.
 // Run install-gpu-driver.ps1 first: it copies the driver files that agent mounts onto each node.
@@ -87,7 +89,7 @@ builder.AddContainer("db", "postgres", "18-alpine")
         }));
         resource.AdditionalResources.Add(Namespace("demo", new() { ["sounding-agents"] = "true" }));
 
-        // Only the dashboard and agents in namespaces labelled sounding-agents=true may connect.
+        // Only the dashboard may connect.
         resource.AdditionalResources.Add(new NetworkPolicy
         {
             Metadata = new ObjectMetaV1 { Name = "db", Namespace = "sounding" },
@@ -98,7 +100,7 @@ builder.AddContainer("db", "postgres", "18-alpine")
                 [
                     new NetworkPolicyIngressRule
                     {
-                        From = [new NetworkPolicyPeer { PodSelector = App("dashboard") }, new NetworkPolicyPeer { NamespaceSelector = Labels("sounding-agents", "true") }],
+                        From = [new NetworkPolicyPeer { PodSelector = App("dashboard") }],
                         Ports = [new NetworkPolicyPort { Port = 5432 }]
                     }
                 ]
@@ -107,7 +109,6 @@ builder.AddContainer("db", "postgres", "18-alpine")
     });
 
 builder.AddSoundingDashboard("dashboard", database, port: 8080)
-    .WithImageTag("dashboard-latest")
     .PublishAsKubernetesService(resource =>
     {
         var deployment = AsDeployment(resource);
@@ -123,7 +124,6 @@ builder.AddSoundingDashboard("dashboard", database, port: 8080)
         };
         pod.Spec.TopologySpreadConstraints.Add(SpreadAcrossNodes("dashboard", "ScheduleAnyway"));
         var dashboard = pod.Spec.Containers[0];
-        dashboard.ImagePullPolicy = "Always";
         // Ready while it reads the database; restarted only if the process stops answering.
         dashboard.ReadinessProbe = new ProbeV1 { HttpGet = new HttpGetActionV1 { Path = "/readyz", Port = 8080 }, PeriodSeconds = 5 };
         dashboard.LivenessProbe = new ProbeV1 { HttpGet = new HttpGetActionV1 { Path = "/healthz", Port = 8080 }, PeriodSeconds = 10, FailureThreshold = 3 };
@@ -136,11 +136,23 @@ builder.AddSoundingDashboard("dashboard", database, port: 8080)
             Metadata = new ObjectMetaV1 { Name = "dashboard", Namespace = "sounding" },
             Spec = new PodDisruptionBudgetSpec { MinAvailable = 1, Selector = App("dashboard") }
         });
-        // The dashboard has no sign-in: no traffic from other pods; kubectl port-forward still reaches it.
+        // The dashboard has no sign-in: only agents in namespaces labelled sounding-agents=true, and only on the OTLP
+        // port; kubectl port-forward still reaches the pages.
         resource.AdditionalResources.Add(new NetworkPolicy
         {
             Metadata = new ObjectMetaV1 { Name = "dashboard", Namespace = "sounding" },
-            Spec = new NetworkPolicySpec { PodSelector = App("dashboard") }
+            Spec = new NetworkPolicySpec
+            {
+                PodSelector = App("dashboard"),
+                Ingress =
+                [
+                    new NetworkPolicyIngressRule
+                    {
+                        From = [new NetworkPolicyPeer { NamespaceSelector = Labels("sounding-agents", "true") }],
+                        Ports = [new NetworkPolicyPort { Port = 4318 }]
+                    }
+                ]
+            }
         });
     });
 
@@ -149,7 +161,7 @@ builder.AddSoundingDashboard("dashboard", database, port: 8080)
 #region sounding-node: the node agent, reporting each node's network, disks and, with --gpu, its GPU
 
 var nodeAgent = builder.AddContainer("node-agent", "famda/sounding", AgentImage)
-    .WithEnvironment("SOUNDING_CONNECTION_STRING", database);
+    .WithEnvironment("SOUNDING_OTLP_ENDPOINT", DashboardOtlp);
 if (gpu)
 {
     nodeAgent.WithEnvironment("SOUNDING_NVIDIA_SMI_PATH", "/usr/lib/wsl/bin/nvidia-smi")
@@ -170,7 +182,6 @@ nodeAgent.PublishAsKubernetesService(resource =>
         pod.Spec.AutomountServiceAccountToken = false;
         pod.Spec.Tolerations.Add(new TolerationV1 { Operator = "Exists" });
         var agent = pod.Spec.Containers[0];
-        agent.ImagePullPolicy = "Always";
         agent.Resources = Resources(requestCpu: "50m", requestMemory: "64Mi", limitMemory: "256Mi");
         AddIdentity(agent);
         Mount(pod, agent, "proc", "/host/proc", HostPath("/proc"), readOnly: true);
@@ -212,7 +223,7 @@ void DemoApp(IResourceBuilder<ContainerResource> app, string cpu, string memory)
 {
     var name = app.Resource.Name;
     // The node agent reports the machine; the cluster's ranges (Docker Desktop's) name the same pod on every node.
-    app.WithEnvironment("SOUNDING_CONNECTION_STRING", database)
+    app.WithEnvironment("SOUNDING_OTLP_ENDPOINT", DashboardOtlp)
         .WithEnvironment("SOUNDING_SAMPLE_HOST", "false")
         .WithEnvironment("SOUNDING_CLUSTER_NETWORKS", "10.244.0.0/16,10.96.0.0/16")
         .PublishAsKubernetesService(resource =>
@@ -234,7 +245,6 @@ void DemoApp(IResourceBuilder<ContainerResource> app, string cpu, string memory)
             {
                 Name = "sounding-agent",
                 Image = $"famda/sounding:{AgentImage}",
-                ImagePullPolicy = "Always",
                 Command = { "cp", "-a", "/opt/sounding/.", "/sounding/" },
                 SecurityContext = new SecurityContextV1 { RunAsUser = 0 },
                 VolumeMounts = { new VolumeMountV1 { Name = "sounding", MountPath = "/sounding" } }

@@ -12,15 +12,15 @@ disk, network and GPU use of your AppHost's containers and their host in one das
 ```csharp
 var database = builder.AddPostgres("postgres").AddDatabase("sounding-db");
 
-builder.AddSoundingDashboard("sounding", database);
+var sounding = builder.AddSoundingDashboard("sounding", database);
 
 builder.AddRedis("cache")
-    .WithSounding(database);
+    .WithSounding(sounding);
 ```
 
-`AddSoundingDashboard` runs the dashboard. `WithSounding` adds the Sounding agent to a container and keeps its
-entrypoint. It works when the AppHost runs locally and in what `aspire publish` and `aspire deploy` generate for Docker
-Compose and Kubernetes. See the [package README](src/Sounding.Aspire.Hosting/README.md) for the options.
+`AddSoundingDashboard` runs the dashboard. `WithSounding` adds the Sounding agent to a container, keeps its entrypoint,
+and points it at the dashboard. It works when the AppHost runs locally and in what `aspire publish` and `aspire deploy`
+generate for Docker Compose and Kubernetes. See the [package README](src/Sounding.Aspire.Hosting/README.md) for the options.
 
 ## Repository
 

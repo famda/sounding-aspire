@@ -4,7 +4,7 @@ namespace Sounding.Aspire.Hosting.Tests;
 
 public class SoundingImageTests
 {
-    private const string Agent = "docker.io/famda/sounding:agent-1.0.0";
+    private const string Agent = "docker.io/famda/sounding:agent-2.0.0";
 
     [Fact]
     public void CreateDockerfileKeepsTheEntrypointAndCommand()
@@ -16,7 +16,7 @@ public class SoundingImageTests
         Assert.Equal(
             """
             FROM redis:8.10.3
-            COPY --from=docker.io/famda/sounding:agent-1.0.0 /opt/sounding /opt/sounding
+            COPY --from=docker.io/famda/sounding:agent-2.0.0 /opt/sounding /opt/sounding
             ENTRYPOINT ["/opt/sounding/run","docker-entrypoint.sh"]
             CMD ["redis-server"]
 

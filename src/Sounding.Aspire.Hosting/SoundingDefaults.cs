@@ -6,7 +6,10 @@ internal static class SoundingDefaults
     public const string LauncherPath = BundlePath + "/run";
     public const string ConnectionStringVariable = "SOUNDING_CONNECTION_STRING";
     public const string DisplayNameVariable = "SOUNDING_DISPLAY_NAME";
+    public const string OtlpEndpointVariable = "SOUNDING_OTLP_ENDPOINT";
+    public const string DashboardUrlVariable = "SOUNDING_DASHBOARD_URL";
     public const int DashboardPort = 8080;
+    public const int OtlpPort = 4318;
     public const string DashboardReadinessPath = "/readyz";
     public const string HostIdVariable = "SOUNDING_HOST_ID";
     public const string PodNamespaceVariable = "SOUNDING_POD_NAMESPACE";

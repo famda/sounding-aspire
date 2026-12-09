@@ -20,19 +20,25 @@ public class AddSoundingDashboardTests
     }
 
     [Fact]
-    public void AddSoundingDashboardExposesHttpEndpointWithHealthCheck()
+    public void AddSoundingDashboardExposesItsPagesAndItsOtlpPort()
     {
         var builder = DistributedApplication.CreateBuilder();
         var database = builder.AddPostgres("postgres").AddDatabase("sounding-db");
 
         var dashboard = builder.AddSoundingDashboard("sounding", database, port: 18080).Resource;
 
-        var endpoint = Assert.Single(dashboard.Annotations.OfType<EndpointAnnotation>());
-        Assert.Equal("http", endpoint.Name);
-        Assert.Equal(8080, endpoint.TargetPort);
-        Assert.Equal(18080, endpoint.Port);
+        var endpoints = dashboard.Annotations.OfType<EndpointAnnotation>().ToArray();
+        Assert.Equal(2, endpoints.Length);
+        var http = Assert.Single(endpoints, e => e.Name == "http");
+        Assert.Equal(8080, http.TargetPort);
+        Assert.Equal(18080, http.Port);
+        var otlp = Assert.Single(endpoints, e => e.Name == "otlp");
+        Assert.Equal("http", otlp.UriScheme);
+        Assert.Equal(4318, otlp.TargetPort);
+        Assert.False(otlp.IsExternal);
         Assert.Single(dashboard.Annotations.OfType<HealthCheckAnnotation>());
         Assert.Equal("http", dashboard.PrimaryEndpoint.EndpointName);
+        Assert.Equal("otlp", dashboard.OtlpEndpoint.EndpointName);
     }
 
     [Fact]

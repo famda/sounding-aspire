@@ -7,3 +7,6 @@ artifacts/
 # Written by aspire publish and aspire deploy; .env holds parameter values, including passwords.
 aspire-output/
 aspire-preview/
+
+# Local draft of the GitHub release notes.
+release-notes.md

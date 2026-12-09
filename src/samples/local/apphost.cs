@@ -58,7 +58,7 @@ var shopPostgres = builder.AddPostgres("shop-db", userName: shopUser, password: 
     .WithContainerNetworkAlias("shop-db")
     .WithDataVolume("sounding-aspire-sample-shop-db")
     .WithContainerRuntimeArgs("--cpus=1", "--memory=512m", "--restart=unless-stopped")
-    .WithSounding(database)
+    .WithSounding(soundingDashboard)
     .WithParentRelationship(monitored);
 
 var shopDatabase = shopPostgres.AddDatabase("shop");
@@ -72,7 +72,7 @@ var cache = builder.AddRedis("cache")
     .WithContainerNetworkAlias("cache")
     .WithArgs("""--save "" --maxmemory 64mb --maxmemory-policy allkeys-lru""")
     .WithContainerRuntimeArgs("--cpus=1", "--memory=512m", "--restart=unless-stopped")
-    .WithSounding(database)
+    .WithSounding(soundingDashboard)
     .WithParentRelationship(monitored);
 #pragma warning restore ASPIRECERTIFICATES001
 
@@ -82,7 +82,7 @@ var ollama = builder.AddOllama("ollama")
     .WithDataVolume("sounding-aspire-sample-ollama-models")
     .WithGpu(gpu)
     .WithContainerRuntimeArgs("--cpus=8", "--memory=8g", "--restart=unless-stopped")
-    .WithSounding(database)
+    .WithSounding(soundingDashboard)
     .WithParentRelationship(monitored);
 
 var assistantModel = ollama.AddModel("assistant-model", Model);
@@ -108,7 +108,7 @@ var ui = builder.AddContainer("ui", "node", "26.13.0-alpine")
     .WithEnvironment("CATALOG_URL", catalogApi.GetEndpoint("http"))
     .WithContainerRuntimeArgs("--cpus=1", "--memory=512m", "--restart=unless-stopped")
     .WaitFor(catalogApi)
-    .WithSounding(database)
+    .WithSounding(soundingDashboard)
     .WithParentRelationship(monitored);
 
 var proxy = builder.AddContainer("proxy", "nginx", "1.31.8-alpine")
@@ -121,7 +121,7 @@ var proxy = builder.AddContainer("proxy", "nginx", "1.31.8-alpine")
     .WaitFor(catalogApi)
     .WaitFor(ordersApi)
     .WaitFor(assistantApi)
-    .WithSounding(database)
+    .WithSounding(soundingDashboard)
     .WithParentRelationship(monitored);
 
 builder.AddContainer("users", "curlimages/curl", "8.23.0")
@@ -161,14 +161,14 @@ builder.AddContainer("users", "curlimages/curl", "8.23.0")
     .WithParentRelationship(monitored);
 
 IResourceBuilder<ContainerResource> AddShopApi(string name, string role) =>
-    // The sample Dockerfile copies the agent itself, so WithSounding only connects it to the database.
+    // The sample Dockerfile copies the agent itself, so WithSounding only connects it to the dashboard.
     builder.AddDockerfile(name, Path.Combine(samplesDirectory, "api"))
         .WithContainerNetworkAlias(name)
         .WithHttpEndpoint(targetPort: 8080, name: "http")
         .WithEnvironment("API_ROLE", role)
         .WithEnvironment("SHOP_DB_PASSWORD", soundingPassword)
         .WithContainerRuntimeArgs("--cpus=1", "--memory=512m", "--memory-swap=512m", "--restart=unless-stopped")
-        .WithSounding(database)
+        .WithSounding(soundingDashboard)
         .WaitFor(shopDatabase)
         .WaitFor(cache)
         .WithParentRelationship(monitored);
